@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КАІ — Кафедра Дизайну та Графіки</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-deep: #1a3a8f;
+  --blue-mid:  #2563eb;
+  --blue-light:#38bdf8;
+  --text-dark: #0f2257;
+  --font: 'Geologica', sans-serif;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body { font-family:var(--font); color:var(--text-dark); overflow-x:hidden; line-height:1.6; }
+
+/* ── BACKGROUND ── */
+.bg-layer {
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  transition:background 1.5s ease;
+  background:linear-gradient(160deg,#eaf4ff 0%,#daeeff 40%,#cfe8fc 100%);
+}
+.bg-shapes {
+  position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden;
+}
+.bg-shapes svg { width:100%; height:100%; position:absolute; inset:0; }
+nav, main, footer { position:relative; z-index:10; }
+
+/* ════════════════════════════
+   NAV
+════════════════════════════ */
+nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1.5px solid rgba(37,99,235,0.1);
+  height:75px;
+  display:flex; align-items:center;
+  padding:0 50px;
+}
+.logo {
+  display:flex; align-items:center; text-decoration:none;
+  margin-right:auto; flex-shrink:0;
+}
+.logo img { height:50px; width:auto; display:block; }
+
+/* Hamburger */
+.burger {
+  display:none; flex-direction:column; gap:5px;
+  cursor:pointer; padding:8px; margin-left:auto;
+  background:none; border:none;
+}
+.burger span {
+  display:block; width:26px; height:2.5px;
+  background:var(--text-dark); border-radius:2px;
+  transition:transform .3s, opacity .3s;
+}
+
+/* Nav links */
+.nav-links { display:flex; gap:28px; align-items:center; }
+.nav-links a {
+  font-family:var(--font); font-size:18px; font-weight:600;
+  color:var(--text-dark); text-decoration:none;
+  opacity:.68; transition:opacity .2s, color .2s;
+  white-space:nowrap;
+}
+.nav-links a:hover { opacity:1; color:var(--blue-mid); }
+
+/* Mobile nav */
+@media(max-width:860px){
+  nav { padding:0 24px; }
+  .burger { display:flex; }
+  .nav-links {
+    display:none; flex-direction:column; gap:0;
+    position:absolute; top:70px; left:0; right:0;
+    background:rgba(255,255,255,0.97);
+    backdrop-filter:blur(18px);
+    border-bottom:1.5px solid rgba(37,99,235,0.1);
+    padding:8px 0 16px;
+    box-shadow:0 8px 24px rgba(30,80,180,.1);
+  }
+  .nav-links.open { display:flex; }
+  .nav-links a {
+    padding:14px 28px; font-size:17px; opacity:.8;
+    border-bottom:1px solid rgba(37,99,235,.06);
+  }
+  .nav-links a:last-child { border-bottom:none; }
+}
+
+/* ════════════════════════════
+   SECTIONS
+════════════════════════════ */
+section {
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:90px 24px; flex-direction:column;
+}
+.inner { max-width:1100px; width:100%; margin:0 auto; }
+
+/* ════════════════════════════
+   HERO
+════════════════════════════ */
+#hero { text-align:center; padding-top:60px; }
+
+.hero-title {
+  font-family:var(--font);
+  font-size:clamp(44px, 7vw,82px);
+  font-weight:900; color:var(--text-dark);
+  line-height:1.15; margin-bottom:64px;
+  animation:fadeUp .65s ease both;
+  letter-spacing:-0.5px;
+}
+.hero-title .accent { color:var(--blue-mid); }
+
+.hero-btns {
+  display:flex; gap:24px; justify-content:center; flex-wrap:wrap;
+  animation:fadeUp .65s .15s ease both;
+}
+.btn-hero {
+  padding:26px 72px; border-radius:24px;
+  font-family:var(--font); font-size:30px; font-weight:800;
+  color:#fff; border:none; cursor:pointer;
+  text-decoration:none; display:inline-block;
+  transition:transform .22s, box-shadow .22s;
+  position:relative; overflow:hidden;
+}
+.btn-hero::after {
+  content:''; position:absolute; inset:0;
+  background:rgba(255,255,255,0); transition:background .2s; border-radius:inherit;
+}
+.btn-hero:hover { transform:translateY(-4px); }
+.btn-hero:hover::after { background:rgba(255,255,255,.13); }
+.btn-b { background:linear-gradient(140deg,#5bbaf5 0%,#2980e8 55%,#1a6bd4 100%); box-shadow:0 10px 34px rgba(41,128,232,.34); }
+.btn-b:hover { box-shadow:0 18px 46px rgba(41,128,232,.44); }
+.btn-m { background:linear-gradient(140deg,#6dd5fa 0%,#2196e8 55%,#1480c8 100%); box-shadow:0 10px 34px rgba(27,168,224,.3); }
+.btn-m:hover { box-shadow:0 18px 46px rgba(27,168,224,.4); }
+
+@media(max-width:600px){
+  .btn-hero { padding:20px 40px; font-size:30px; width:100%; text-align:center; }
+  .hero-btns { flex-direction:column; align-items:center; }
+}
+
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ════════════════════════════
+   SECTION LABELS / TITLES
+════════════════════════════ */
+.sec-label {
+  font-family:var(--font); font-size:13px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase;
+  color:var(--blue-mid); margin-bottom:14px;
+}
+.sec-title {
+  font-family:var(--font);
+  font-size:clamp(38px, 5.5vw, 64px);
+  font-weight:900; color:var(--text-dark); margin-bottom:20px;
+  letter-spacing:-1px; line-height:1.1;
+}
+.sec-desc {
+  font-family:var(--font); font-size:clamp(17px,2vw,23px);
+  font-weight:400; line-height:1.75;
+  color:var(--text-dark); opacity:.6;
+  /* max-width:720px; margin-bottom:52px; */
+  margin-bottom: 52px;
+}
+
+/* ════════════════════════════
+   PROGRAM CARDS
+════════════════════════════ */
+.prog-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:32px;
+}
+@media(max-width:780px){ .prog-grid{ grid-template-columns:1fr; gap:24px; } }
+
+.prog-card {
+  border-radius:32px; padding:48px 44px; color:#fff;
+  position:relative; overflow:hidden;
+  transition:transform .28s, box-shadow .28s;
+}
+.prog-card:hover { transform:translateY(-8px); }
+.prog-card::after {
+  content:''; position:absolute; width:280px; height:280px;
+  border-radius:50%; background:rgba(255,255,255,.07);
+  top:-90px; right:-90px; pointer-events:none;
+}
+
+.pc-g  { background:linear-gradient(150deg,#3b9de8 0%,#2172cc 55%,#1558b0 100%); box-shadow:0 16px 48px rgba(33,114,204,.3); }
+.pc-i  { background:linear-gradient(150deg,#38c6f4 0%,#1ba8e0 55%,#0d8ec5 100%); box-shadow:0 16px 48px rgba(27,168,224,.28); }
+.pc-m1 { background:linear-gradient(150deg,#4f7cf5 0%,#2f58d4 55%,#1e3fad 100%); box-shadow:0 16px 48px rgba(47,88,212,.28); }
+.pc-m2 { background:linear-gradient(150deg,#36b9f7 0%,#1e8ddb 55%,#1270be 100%); box-shadow:0 16px 48px rgba(30,141,219,.26); }
+
+.prog-card h3 {
+  font-family:var(--font); font-size:clamp(24px,2.8vw,32px);
+  font-weight:900; margin-bottom:10px; letter-spacing:-0.5px;
+}
+.card-sub {
+  font-family:var(--font); font-size:clamp(15px,1.5vw,19px); font-weight:500;
+  opacity:.8; margin-bottom:28px; line-height:1.6;
+}
+.prog-list { list-style:none; display:flex; flex-direction:column; gap:11px; }
+.prog-list li {
+  font-family:var(--font); font-size:clamp(15px,1.4vw,18px); font-weight:400; letter-spacing: -0.7px;
+  line-height:1.6; padding-left:20px; position:relative; opacity:.95; 
+}
+.prog-list li::before { content:'•'; position:absolute; left:0; opacity:.65; font-size:18px; }
+.card-badge {
+  display:inline-block; margin-top:28px;
+  background:rgba(255,255,255,.18); border-radius:50px;
+  padding:12px 22px; font-family:var(--font);
+  font-size:clamp(14px,1.3vw,16px); font-weight:700;
+}
+
+@media(max-width:560px){
+  .prog-card { padding:34px 28px; }
+  /* .prog-list li { font-size:14px; } */
+}
+
+<!-- /* ════════════════════════════
+   CTA BUTTON
+════════════════════════════ */ -->
+.cta-block {
+  margin-top: 48px; text-align: center;
+}
+.btn-cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 12px 52px; border-radius: 22px;
+  font-family: var(--font); font-size: 19px; font-weight: 800;
+  color: #fff; text-decoration: none; border: none; cursor: pointer;
+  background: linear-gradient(135deg,#3b9de8 0%, #2563eb 55%,#1d56d8 100%);
+  box-shadow: 0 12px 40px rgba(37,99,235,.32);
+  transition: transform .22s, box-shadow .22s;
+  position: relative; overflow: hidden;
+}
+.btn-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255, 255, 255, 0); transition: bacground .2s; border-radius: inherit;
+}
+.btn-cta:hover { transform: translateY(-4px); box-shadow: 0 20px 52px rgba(37,99,235,.42); }
+.btn-cta:hover::before {background: rgba(255,255,255,.1); }
+
+.btn-cta .cta-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.22); font-size: 18px; flex-shrink: 0;
+}
+.btn-cta .cta-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.btn-cta .cta-main { font-size: 19px; font-weight: 800; line-height: 1.2; }
+.btn-cta .cta-sub { font-size: 13px; font-weight: 500; opacity: .82; line-height: 1.2; }
+
+.cta-note {
+  margin-top: 14px; font-family: var(--font);
+  font-size: 14px; font-weight: 500; color: var(--text-dark); opacity: .45;
+}
+
+@media(max-width:560px){
+  .btn-cta { padding: 18px 32px; font-size: 17px; width: 100%; justify-content: center; }
+  .btn-cta .cta-main { font-size: 17px; }
+}
+
+
+
+
+/* ════════════════════════════
+   REGISTER
+════════════════════════════ */
+.reg-wrap { max-width:680px; margin:0 auto; width:100%; text-align:center; }
+.reg-wrap .sec-desc { margin:0 auto 48px; }
+
+.reg-card {
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(22px);
+  border:1.5px solid rgba(37,99,235,.14);
+  border-radius:32px; padding:52px 52px;
+  box-shadow:0 16px 60px rgba(30,80,180,.12);
+  text-align:left;
+}
+@media(max-width:580px){ .reg-card{ padding:32px 22px; } }
+
+.f2col { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
+@media(max-width:560px){ .f2col{ grid-template-columns:1fr; } }
+.fstack { display:flex; flex-direction:column; gap:20px; margin-bottom:20px; }
+
+.field { display:flex; flex-direction:column; gap:9px; }
+.field label {
+  font-family:var(--font); font-size:13px; font-weight:700;
+  letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--blue-mid); opacity:.88;
+}
+.field input, .field select, .field textarea {
+  font-family:var(--font); font-size:17px; font-weight:400; color:var(--text-dark);
+  background:rgba(255,255,255,.92); border:1.5px solid rgba(37,99,235,.17);
+  border-radius:15px; padding:17px 20px; outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.field input::placeholder, .field textarea::placeholder { color:rgba(15,34,87,.28); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color:var(--blue-mid); box-shadow:0 0 0 4px rgba(37,99,235,.1);
+}
+.field textarea { resize:vertical; min-height:110px; }
+.field select { cursor:pointer; }
+
+.btn-send {
+  width:100%; margin-top:10px; padding:21px;
+  background:linear-gradient(135deg,#3b9de8 0%,#2563eb 60%,#1d56d8 100%);
+  border:none; border-radius:16px;
+  font-family:var(--font); font-size:19px; font-weight:800; color:#fff; cursor:pointer;
+  box-shadow:0 10px 32px rgba(37,99,235,.3); transition:transform .2s, box-shadow .2s;
+}
+.btn-send:hover { transform:translateY(-3px); box-shadow:0 18px 42px rgba(37,99,235,.4); }
+
+.form-note {
+  text-align:center; margin-top:18px;
+  font-family:var(--font); font-size:15px; font-weight:400; color:rgba(15,34,87,.42);
+}
+.form-note a { color:var(--blue-mid); text-decoration:none; font-weight: 600; }
+
+/* ════════════════════════════
+   MODAL
+════════════════════════════ */
+.m-overlay {
+  display:none; position:fixed; inset:0; z-index:300;
+  background:rgba(10,25,80,.55); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center; padding:24px;
+}
+.m-overlay.show { display:flex; }
+.m-box {
+  background:#fff; border-radius:30px; padding:56px 48px;
+  text-align:center; max-width:420px; width:100%;
+  animation:popIn .35s cubic-bezier(.34,1.56,.64,1);
+}
+@media(max-width:480px){ .m-box{ padding:40px 28px; } }
+@keyframes popIn { from{transform:scale(.7);opacity:0} to{transform:scale(1);opacity:1} }
+
+.m-emoji { font-size:60px; margin-bottom:20px; }
+.m-title {
+  font-family:var(--font); font-size:28px; font-weight:900;
+  color:var(--text-dark); margin-bottom:14px;
+}
+.m-text {
+  font-family:var(--font); font-size:17px; font-weight:400;
+  line-height:1.7; color:var(--blue-deep); opacity:.7; margin-bottom:32px;
+}
+.btn-ok {
+  background:linear-gradient(135deg,#3b9de8,#2563eb);
+  border:none; border-radius:15px; padding:17px 48px;
+  font-family:var(--font); font-size:17px; font-weight:800;
+  color:#fff; cursor:pointer; transition:transform .2s;
+}
+.btn-ok:hover { transform:scale(1.04); }
+
+/* ════════════════════════════
+   FOOTER
+════════════════════════════ */
+footer {
+  position:relative; z-index:10;
+  background:rgba(255,255,255,.68); backdrop-filter:blur(14px);
+  border-top:1.5px solid rgba(37,99,235,.1);
+  padding:10px 30px;
+  display:flex; align-items:center;
+  justify-content:space-between; flex-wrap:wrap; gap:14px;
+}
+@media(max-width:600px){ footer{ padding:24px 20px; flex-direction:column; text-align:center; } }
+.footer-brand {
+  font-family:var(--font); font-size:15px; font-weight:700;
+  color:var(--text-dark); opacity:.5;
+}
+.footer-brand span { color:var(--blue-mid); opacity:1; }
+footer small {
+  font-family:var(--font); font-size:14px; font-weight:400;
+  color:var(--text-dark); opacity:.35;
+}
+
+/* ════════════════════════════
+   REVEAL ANIMATION
+════════════════════════════ */
+.reveal { opacity:0; transform:translateY(30px); transition:opacity .65s ease, transform .65s ease; }
+.reveal.vis { opacity:1; transform:translateY(0); }
+.d1 { transition-delay:.08s; }
+.d2 { transition-delay:.17s; }
+.d3 { transition-delay:.26s; }
+
+/* ════════════════════════════
+   RESPONSIVE SECTION PADDING
+════════════════════════════ */
+@media(max-width:900px){
+  section { padding:80px 24px; }
+}
+@media(max-width:560px){
+  section { padding:60px 16px; min-height:auto; }
+  .sec-desc { margin-bottom:44px; }
+}
+
+/* ── FOOTER SOCIALS ── */
+.footer-socials { display:flex; gap:12px; align-items:center; }
+.social-btn {
+  display:flex; align-items:center; justify-content:center;
+  width:44px; height:44px; border-radius:12px;
+  background:rgba(37,99,235,.1); color:var(--blue-mid);
+  text-decoration:none; transition:background .2s, color .2s, transform .2s;
+  flex-shrink:0;
+}
+.social-btn:hover { background:var(--blue-mid); color:#fff; transform:translateY(-3px); }
+@media(max-width:600px){ .footer-socials{ justify-content:center; } }
+
+
+
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-layer" id="bgLayer"></div>
+<div class="bg-shapes">
+<!-- <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="80"   cy="160"  r="110" fill="rgba(180,220,255,0.45)"/>
+  <circle cx="1380" cy="80"   r="75"  fill="rgba(160,210,255,0.38)"/>
+  <circle cx="1300" cy="700"  r="130" fill="rgba(190,228,255,0.42)"/>
+  <circle cx="200"  cy="780"  r="90"  fill="rgba(155,205,255,0.35)"/>
+  <circle cx="720"  cy="50"   r="55"  fill="rgba(200,232,255,0.40)"/>
+  <rect   x="1200"  y="200"   width="160" height="160" rx="38" fill="rgba(170,218,255,0.38)" transform="rotate(18,1280,280)"/>
+  <rect   x="-30"   y="350"   width="130" height="130" rx="30" fill="rgba(165,212,255,0.36)" transform="rotate(-12,35,415)"/>
+  <rect   x="600"   y="750"   width="180" height="180" rx="44" fill="rgba(185,225,255,0.33)" transform="rotate(8,690,840)"/>
+  <circle cx="950"  cy="180"  r="60"  fill="rgba(175,220,255,0.32)"/>
+  <rect   x="380"   y="120"   width="90"  height="90"  rx="22" fill="rgba(162,210,255,0.30)" transform="rotate(24,425,165)"/>
+  <circle cx="460"  cy="600"  r="70"  fill="rgba(168,215,255,0.30)"/>
+  <rect   x="1050"  y="500"   width="110" height="110" rx="26" fill="rgba(178,222,255,0.32)" transform="rotate(-20,1105,555)"/>
+  <circle cx="260"  cy="300"  r="35"  fill="rgba(190,228,255,0.28)"/>
+  <rect   x="820"   y="320"   width="60"  height="60"  rx="15" fill="rgba(172,218,255,0.28)" transform="rotate(30,850,350)"/>
+  <circle cx="1100" cy="380"  r="42"  fill="rgba(160,208,255,0.26)"/>
+  <rect   x="140"   y="580"   width="50"  height="50"  rx="12" fill="rgba(185,224,255,0.30)" transform="rotate(-15,165,605)"/>
+  <circle cx="700"  cy="450"  r="30"  fill="rgba(195,230,255,0.24)"/>
+  <rect   x="1350"  y="420"   width="70"  height="70"  rx="18" fill="rgba(168,215,255,0.28)" transform="rotate(10,1385,455)"/>
+</svg> -->
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="80"   cy="160"  r="110" fill="rgba(168,208,255,0.45)"/>
+  <circle cx="1380" cy="80"   r="75"  fill="rgba(160,210,255,0.38)"/>
+  <circle cx="1300" cy="700"  r="130" fill="rgba(150,198,254,0.42)"/>
+  <circle cx="200"  cy="780"  r="90"  fill="rgba(128,182,254,0.35)"/>
+  <circle cx="720"  cy="50"   r="55"  fill="rgba(200,232,255,0.40)"/>
+  <rect   x="1200"  y="200"   width="160" height="160" rx="38" fill="rgba(176,215,254,0.38)" transform="rotate(18,1280,280)"/>
+  <rect   x="-30"   y="350"   width="130" height="130" rx="30" fill="rgba(136,184,244,0.36)" transform="rotate(-12,35,415)"/>
+  <rect   x="600"   y="750"   width="180" height="180" rx="44" fill="rgba(191,221,254,0.33)" transform="rotate(8,690,840)"/>
+  <circle cx="950"  cy="180"  r="60"  fill="rgba(189,221,255,0.32)"/>
+  <rect   x="380"   y="120"   width="90"  height="90"  rx="22" fill="rgba(207,230,255,0.30)" transform="rotate(24,425,165)"/>
+  <circle cx="460"  cy="600"  r="70"  fill="rgba(182,217,254,0.30)"/>
+  <rect   x="1050"  y="500"   width="110" height="110" rx="26" fill="rgba(181,217,254,0.32)" transform="rotate(-20,1105,555)"/>
+  <circle cx="260"  cy="300"  r="35"  fill="rgba(188,219,254,0.28)"/>
+  <rect   x="820"   y="320"   width="60"  height="60"  rx="15" fill="rgba(203,229,255,0.28)" transform="rotate(30,850,350)"/>
+  <circle cx="1100" cy="380"  r="42"  fill="rgba(191,221,254,0.26)"/>
+  <rect   x="140"   y="580"   width="50"  height="50"  rx="12" fill="rgba(202,229,254,0.30)" transform="rotate(-15,165,605)"/>
+  <circle cx="700"  cy="450"  r="30"  fill="rgba(195,230,255,0.24)"/>
+  <rect   x="1350"  y="420"   width="70"  height="70"  rx="18" fill="rgba(186,219,254,0.28)" transform="rotate(10,1385,455)"/>
+</svg>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="logo">
+    <img src="images/Логотип.png" alt="КАІ Кафедра дизайну та графіки">
+    <!-- <img src="data:image/png;base64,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" alt="КАІ Кафедра Дизайну та Графіки"> -->
+  </a>
+  <button class="burger" id="burger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about"        onclick="closeNav()">Про нас</a>
+    <a href="#history"      onclick="closeNav()">Історія кафедри</a>
+    <a href="#faculty"      onclick="closeNav()">Викладацький склад</a>
+    <a href="#stakeholders" onclick="closeNav()">Наші стейкхолдери</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <h1 class="hero-title">Плануєш <span class="accent">вступати</span> на</h1>
+  <div class="hero-btns">
+    <a href="#bachelor" class="btn-hero btn-b">Бакалаврат</a>
+    <a href="#master"   class="btn-hero btn-m">Магістратуру</a>
+  </div>
+</section>
+
+<!-- BACHELOR -->
+<section id="bachelor">
+  <div class="inner">
+    <div class="reveal"><div class="sec-label">Перший рівень вищої освіти</div></div>
+    <div class="reveal d1"><h2 class="sec-title">Бакалаврат</h2></div>
+    <div class="reveal d2">
+      <p class="sec-desc">Бакалаврський диплом з фахової назви за спеціальністю «B2 (022) Дизайн» можна здобути в НУ «КАІ» на двох освітньо-професійних програмах:</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card pc-g reveal d2">
+        <h3>Графічний дизайн</h3>
+        <div class="card-sub">Обирай цю освітню програму, якщо бажаєш:</div>
+        <ul class="prog-list">
+          <li>Працювати дизайнером в рекламній агенції, дизайн студії</li>
+          <li>Навчитись створювати естетичну та функціональну айдентику</li>
+          <li>Ефективну рекламу, конструктивну упаковку</li>
+          <li>Ефектні цифрові продукти: додатки, сайти, застосунки</li>
+          <li>Верстку книг та дизайн обкладинок і т. ін.</li>
+          <li>Розуміти тренди сучасного дизайну та його історію</li>
+          <li>Знати культові дизайн-проєкти</li>
+          <li>Вивчити Adobe Photoshop, Illustrator, Figma, Blender та ін.</li>
+        </ul>
+      </div>
+      <div class="prog-card pc-i reveal d3">
+        <h3>IT-Дизайн</h3>
+        <div class="card-sub">Зверни увагу, якщо тобі ближче:</div>
+        <!-- <ul class="prog-list">
+          <li>Проєктування UI/UX для мобільних та веб-застосунків</li>
+          <li>Прототипування та тестування цифрових продуктів</li>
+          <li>User Research та аналіз взаємодії з продуктом</li>
+          <li>Motion-дизайн та 3D-графіка для IT-сфери</li>
+          <li>Робота в команді з розробниками та PM</li>
+          <li>Сучасний стек: Figma, Adobe XD, After Effects</li>
+          <li>Участь у реальних стартапах та IT-проєктах</li>
+          <li>Основи Front-end та No-code інструментів</li>
+        </ul> -->
+      </div>
+    </div>
+    <!-- Кнопка після бакалаврата -->
+    <div class="cta-block reveal d4">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgenAHuzroJEe-5uUVTYR6yiXTuyogQRnvCZD-szu4Fdxf2w/viewform?embedded=true" width="640" height="1311" frameborder="0" marginheight="0" marginwidth="0"> <target="_blank" rel="noopener" class="btn-cta">
+        <div class="cta-icon">✉️</div>
+        <div class="cta-text">
+          <span class="cta-main">Зацікавило? Залиш заявку</span>
+          <span class="cta-sub">Відповімо на всі запитання про бакалаврат</span>
+        </div>
+      </a>
+      <p class="cta-note">Відкриється Google Форма в новому вікні</p>
+    </div>
+  </div>
+</section>
+
+<!-- MASTER -->
+<section id="master">
+  <div class="inner">
+    <div class="reveal"><div class="sec-label">Другий рівень вищої освіти</div></div>
+    <div class="reveal d1"><h2 class="sec-title">Магістратура</h2></div>
+    <!-- <div class="reveal d2">
+      <p class="sec-desc">Магістерська програма поглиблює фахові знання, відкриває наукову траєкторію та виводить тебе на новий рівень у дизайні й суміжних галузях.</p>
+    </div> -->
+    <div class="prog-grid">
+      <div class="prog-card pc-m1 reveal d2">
+        <!-- <h3>Дизайн середовища</h3>
+        <div class="card-sub">Для тих, хто прагне до комплексного просторового мислення</div>
+        <ul class="prog-list">
+          <li>Дизайн інтер'єру та архітектурного середовища</li>
+          <li>Проєктування публічних і комерційних просторів</li>
+          <li>Розробка концептуальних дизайн-рішень</li>
+          <li>Виставковий та екстер'єрний дизайн</li>
+          <li>Можливість вступу до аспірантури</li>
+        </ul> -->
+        <!-- <div class="card-badge">🎓 Наукова складова + аспірантура</div> -->
+      </div>
+      <!-- <div class="prog-card pc-m2 reveal d3"> -->
+        <!-- <h3>Медіадизайн</h3>
+        <div class="card-sub">Для тих, хто хоче поєднати технології та творчість</div>
+        <ul class="prog-list">
+          <li>Цифрові медіа та інтерактивний дизайн</li>
+          <li>Стратегії бренду та візуальні комунікації</li>
+          <li>AR/VR та іммерсивний досвід</li>
+          <li>Управління дизайн-проєктами</li>
+          <li>Реальні проєкти з індустріальними партнерами</li>
+        </ul>
+        <div class="card-badge">💼 Реальні проєкти з партнерами кафедри</div> -->
+      <!-- </div> -->
+    </div>
+    <!-- CTA після магістратури -->
+    <div class="cta-block reveal d4">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgenAHuzroJEe-5uUVTYR6yiXTuyogQRnvCZD-szu4Fdxf2w/viewform?embedded=true" width="640" height="1311" frameborder="0" marginheight="0" marginwidth="0"> <target="_blank" rel="noopener" class="btn-cta">
+        <div class="cta-icon">✉️</div>
+        <div class="cta-text">
+          <span class="cta-main">Зацікавило? Залиш заявку</span>
+          <span class="cta-sub">Відповімо на всі запитання про магістратуру</span>
+        </div>
+      </a>
+      <p class="cta-note">Відкриється Google Форма в новому вікні</p>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<!-- <section id="register">
+  <div class="inner">
+    <div class="reg-wrap">
+      <div class="reveal"><div class="sec-label">Зацікавило? Пиши сюди</div></div>
+      <div class="reveal d1"><h2 class="sec-title">Залишити заявку</h2></div>
+      <div class="reveal d2">
+        <p class="sec-desc">Заповни форму — ми зв'яжемося з тобою, розповімо про програму та відповімо на всі запитання</p>
+      </div>
+      <div class="reg-card reveal d2">
+        <div class="f2col">
+          <div class="field"><label>Ім'я</label><input type="text" id="fn" placeholder="Олена"></div>
+          <div class="field"><label>Прізвище</label><input type="text" id="fs" placeholder="Коваль"></div>
+        </div>
+        <div class="fstack">
+          <div class="field"><label>Телефон або Telegram</label><input type="text" id="fc" placeholder="+380 xx xxx xx xx або @username"></div>
+          <div class="field"><label>Email</label><input type="email" id="fe" placeholder="email@example.com"></div>
+          <div class="field">
+            <label>Мене цікавить</label>
+            <select id="fp">
+              <option value="">— Обери програму —</option>
+              <optgroup label="Бакалаврат">
+                <option>Графічний дизайн (Бакалаврат)</option>
+                <option>IT-Дизайн (Бакалаврат)</option>
+              </optgroup>
+              <optgroup label="Магістратура">
+                <option>(Магістратура)</option>
+                <option>(Магістратура)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field"><label>Запитання (необов'язково)</label><textarea id="fm" placeholder="Можу спитати про вступ, розклад, вартість..."></textarea></div>
+        </div>
+        <button class="btn-send" onclick="submitForm()">Надіслати заявку →</button>
+        <p class="form-note">Або напиши напряму у <a href="#">Telegram</a> чи на <a href="#">пошту кафедри</a></p>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+</main>
+
+<footer>
+  <div class="footer-brand">КАІ // <span>КАФЕДРА ДИЗАЙНУ ТА ГРАФІКИ</span></div>
+    <div class="footer-socials">
+      <a href="https://www.facebook.com/kaidesignua/?locale=ua_UA" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.884v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/kaidesignua/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </a>
+    </div>
+  <small>© 2026 НУ «КАІ» — всі права захищено</small>
+</footer>
+
+<!-- MODAL -->
+<div class="m-overlay" id="modal">
+  <div class="m-box">
+    <div class="m-emoji">🎉</div>
+    <div class="m-title">Заявку отримано!</div>
+    <p class="m-text">Дякуємо! Ми зв'яжемося з тобою найближчим часом і розповімо все про вступ на кафедру дизайну.</p>
+    <button class="btn-ok" onclick="closeModal()">Чудово!</button>
+  </div>
+</div>
+
+<script>
+/* ── BURGER ── */
+const burger    = document.getElementById('burger');
+const navLinks  = document.getElementById('navLinks');
+burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+function closeNav() { navLinks.classList.remove('open'); }
+
+/* ── BG TINT ── */
+const bgLayer = document.getElementById('bgLayer');
+const tints = {
+  hero:     'linear-gradient(160deg,#eaf4ff 0%,#daeeff 40%,#cfe8fc 100%)',
+  bachelor: 'linear-gradient(160deg,#e2f0ff 0%,#d3e9ff 45%,#c9e3fb 100%)',
+  master:   'linear-gradient(160deg,#dbe9ff 0%,#cde2ff 45%,#c3dcff 100%)',
+  register: 'linear-gradient(160deg,#d6e5ff 0%,#c9ddff 45%,#bfd5ff 100%)',
+};
+const tintObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting && tints[e.target.id]) bgLayer.style.background = tints[e.target.id]; });
+}, { threshold: 0.35 });
+['hero','bachelor','master','register'].forEach(id => {
+  const el = document.getElementById(id); if (el) tintObs.observe(el);
+});
+
+/* ── REVEAL ── */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ── FORM ── */
+function submitForm() {
+  const n = document.getElementById('fn').value.trim();
+  const c = document.getElementById('fc').value.trim();
+  const p = document.getElementById('fp').value;
+  if (!n || !c || !p) { alert("Будь ласка, заповни: ім'я, контакт та програму."); return; }
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  ['fn','fs','fc','fe','fm'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fp').value = '';
+}
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+</script>
+</body>
+</html>
